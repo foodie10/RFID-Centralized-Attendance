@@ -13,14 +13,18 @@ from datetime import datetime
 from functools import wraps
 from pathlib import Path
 
-from excel_export import export_excel
+from server.excel_export import export_excel
 
 
 # =========================================================
 # FLASK APPLICATION
 # =========================================================
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder="templates",
+    static_folder="static"
+)
 
 app.secret_key = "RFID_CENTRALIZED_SECRET_2026"
 
