@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0">
+
+<title>Student Portal</title>
+
+<link rel="stylesheet"
+      href="{{ url_for(
+      'static',
+      filename='css/style.css'
+      ) }}">
+
+</head>
+
+
+<body>
+
+<header class="topbar">
+
+    <div>
+
+        <strong>
+            RFID CAMPUS CONNECT
+        </strong>
+
+        <span>
+            Student Portal
+        </span>
+
+    </div>
+
+
+    <a href="/logout">
+        Logout
+    </a>
+
+</header>
+
+
+<main class="dashboard">
+
+    <section class="hero">
+
+        <h1>
+            Staff Location
+            & Availability
+        </h1>
+
+        <p>
+            Live last-known staff
+            location based on RFID scans
+        </p>
+
+    </section>
+
+
+    <section
+        id="staffGrid"
+        class="staff-grid">
+
+    </section>
+
+</main>
+
+
+<script src="{{ url_for(
+    'static',
+    filename='js/student.js'
+) }}">
+</script>
+
+</body>
+
+</html>

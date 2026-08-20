@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Central RFID Attendance</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static',
+      filename='css/style.css') }}">
+
+<script src="{{ url_for('static',
+             filename='js/dashboard.js') }}">
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Central RFID Attendance System</h1>
+
+<div class="stats">
+
+<div class="stat">
+
+<h2>{{ students }}</h2>
+
+<p>Registered Students</p>
+
+</div>
+
+<div class="stat">
+
+<h2>{{ today_count }}</h2>
+
+<p>Today's Scans</p>
+
+</div>
+
+<div class="stat">
+
+<h2>12</h2>
+
+<p>Total Rooms</p>
+
+</div>
+
+</div>
+
+<div class="buttons">
+
+<a href="/register">
+Register Student
+</a>
+
+<a href="/students">
+Student Database
+</a>
+
+<a href="/export">
+Export Excel
+</a>
+
+</div>
+
+<h2>Live Attendance</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Time</th>
+<th>Room</th>
+<th>Roll No</th>
+<th>Name</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="attendance">
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+
+</html>

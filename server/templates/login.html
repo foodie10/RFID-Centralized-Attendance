@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width,
+                   initial-scale=1.0">
+
+    <title>RFID Campus Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for(
+          'static',
+          filename='css/style.css'
+          ) }}">
+
+</head>
+
+<body class="login-page">
+
+<div class="login-container">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            RFID
+        </div>
+
+        <h1>
+            RFID CAMPUS CONNECT
+        </h1>
+
+        <p>
+            Centralized Campus
+            Presence System
+        </p>
+
+    </div>
+
+
+    <div class="login-card">
+
+        <h2 id="loginTitle">
+            Student Login
+        </h2>
+
+        <p id="loginDescription">
+            View staff location
+            and availability
+        </p>
+
+
+        <div class="role-buttons">
+
+            <button
+                id="studentRole"
+                class="role active"
+                onclick="selectRole('student')">
+
+                STUDENT
+
+            </button>
+
+            <button
+                id="staffRole"
+                class="role"
+                onclick="selectRole('staff')">
+
+                STAFF
+
+            </button>
+
+        </div>
+
+
+        <input
+            id="username"
+            type="text"
+            placeholder="Username">
+
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Password">
+
+
+        <button
+            class="login-button"
+            onclick="login()">
+
+            LOGIN
+
+        </button>
+
+
+        <p id="message"></p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let selectedRole = "student";
+
+
+function selectRole(role)
+{
+
+    selectedRole = role;
+
+
+    document
+        .getElementById("studentRole")
+        .classList.remove("active");
+
+    document
+        .getElementById("staffRole")
+        .classList.remove("active");
+
+
+    document
+        .getElementById(
+            role + "Role"
+        )
+        .classList.add("active");
+
+
+    if(role === "student")
+    {
+
+        document
+            .getElementById("loginTitle")
+            .innerText =
+                "Student Login";
+
+        document
+            .getElementById("loginDescription")
+            .innerText =
+                "View staff location and availability";
+
+        document
+            .getElementById("username")
+            .placeholder =
+                "Student Username";
+
+    }
+
+    else
+    {
+
+        document
+            .getElementById("loginTitle")
+            .innerText =
+                "Staff Login";
+
+        document
+            .getElementById("loginDescription")
+            .innerText =
+                "View student attendance and locations";
+
+        document
+            .getElementById("username")
+            .placeholder =
+                "Staff Username";
+
+    }
+
+}
+
+
+async function login()
+{
+
+    const username =
+        document
+        .getElementById("username")
+        .value;
+
+
+    const password =
+        document
+        .getElementById("password")
+        .value;
+
+
+    const message =
+        document
+        .getElementById("message");
+
+
+    if(!username || !password)
+    {
+
+        message.innerText =
+            "Enter username and password";
+
+        return;
+
+    }
+
+
+    try
+    {
+
+        const response =
+            await fetch(
+                "/login",
+                {
+
+                    method: "POST",
+
+                    headers:
+                    {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            username:
+                                username,
+
+                            password:
+                                password,
+
+                            role:
+                                selectedRole
+
+                        })
+
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if(result.success)
+        {
+
+            window.location.href =
+                result.redirect;
+
+        }
+
+        else
+        {
+
+            message.innerText =
+                result.message;
+
+        }
+
+    }
+
+    catch(error)
+    {
+
+        message.innerText =
+            "Server connection error";
+
+        console.error(error);
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

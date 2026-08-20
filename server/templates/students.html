@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Students</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static',
+      filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Registered Students</h1>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Roll No</th>
+<th>Name</th>
+<th>Class</th>
+<th>RFID UID</th>
+<th>Registered</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student.roll_no }}</td>
+
+<td>{{ student.name }}</td>
+
+<td>{{ student.class_name }}</td>
+
+<td>{{ student.uid }}</td>
+
+<td>{{ student.created_at }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+
+</html>

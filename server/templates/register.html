@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Staff Registration</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="login-page">
+
+<div class="login-container">
+
+    <div class="brand">
+        <div class="brand-icon">RFID</div>
+        <h1>RFID CAMPUS CONNECT</h1>
+        <p>Register staff RFID access</p>
+    </div>
+
+    <div class="login-card">
+        <h2 id="registerTitle">Register Staff</h2>
+        <p id="registerDescription">Add staff account and RFID card</p>
+
+        <input id="staff_id" type="text" placeholder="Staff ID">
+        <input id="name" type="text" placeholder="Full Name">
+        <input id="department" type="text" placeholder="Department">
+        <input id="designation" type="text" placeholder="Designation">
+        <input id="uid" type="text" placeholder="RFID UID">
+        <input id="username" type="text" placeholder="Username">
+        <input id="password" type="password" placeholder="Password">
+
+        <button class="login-button" onclick="registerStaff()">REGISTER STAFF</button>
+        <p id="message"></p>
+        <p><a href="/" style="color:#8fdcff;">Back to login</a></p>
+    </div>
+
+</div>
+
+<script>
+async function registerStaff() {
+    const payload = {
+        person_type: 'staff',
+        staff_id: document.getElementById('staff_id').value,
+        name: document.getElementById('name').value,
+        department: document.getElementById('department').value,
+        designation: document.getElementById('designation').value,
+        uid: document.getElementById('uid').value,
+        username: document.getElementById('username').value,
+        password: document.getElementById('password').value
+    };
+
+    const response = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+    document.getElementById('message').innerText = result.message;
+}
+</script>
+
+</body>
+
+</html>
