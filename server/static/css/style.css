@@ -1108,3 +1108,101 @@ td {
 
 }
 }
+/* =========================================================
+   ATTENDANCE YEAR FILTERS
+   ========================================================= */
+
+.attendance-year-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.year-filter-button {
+    padding: 12px 22px;
+    border: 1px solid rgba(0, 180, 255, 0.35);
+    border-radius: 10px;
+    background: rgba(10, 30, 45, 0.8);
+    color: #d9f4ff;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.year-filter-button:hover {
+    transform: translateY(-2px);
+    border-color: #00bfff;
+}
+
+.year-filter-button.active {
+    background: #073d55;
+    border-color: #00cfff;
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.25);
+}
+
+
+/* =========================================================
+   ATTENDANCE SUMMARY CARDS
+   ========================================================= */
+
+.attendance-summary-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(150px, 1fr));
+
+    gap: 15px;
+
+    margin: 20px 0;
+}
+
+.attendance-summary-card {
+    padding: 20px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(10, 30, 45, 0.75);
+
+    border:
+        1px solid rgba(0, 191, 255, 0.20);
+}
+
+.attendance-summary-card .summary-title {
+    display: block;
+
+    color: #8fb4c8;
+
+    font-size: 14px;
+
+    margin-bottom: 8px;
+}
+
+.attendance-summary-card .summary-value {
+    font-size: 30px;
+
+    font-weight: 700;
+
+    color: white;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .attendance-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-year-buttons {
+        flex-direction: column;
+    }
+
+    .year-filter-button {
+        width: 100%;
+    }
+}

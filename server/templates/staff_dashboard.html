@@ -45,200 +45,943 @@
 </header>
 
 <div class="staff-layout">
+
     <aside class="sidebar">
+
         <div class="sidebar-brand">RFID</div>
+
         <nav class="sidebar-nav">
-            <a href="#welcome" class="nav-link active">Welcome</a>
-            <a href="#student-registration" class="nav-link">Student Registration</a>
-            <a href="#student-year-details" class="nav-link">Registered Students</a>
-            <a href="#attendance-year-details" class="nav-link">Attendance Details</a>
-            <a href="#room-01" class="nav-link">Room 01</a>
-            <a href="#room-02" class="nav-link">Room 02</a>
-            <a href="#room-03" class="nav-link">Room 03</a>
-            <a href="#room-04" class="nav-link">Room 04</a>
-            <a href="#room-05" class="nav-link">Room 05</a>
-            <a href="#room-06" class="nav-link">Room 06</a>
-            <a href="#room-07" class="nav-link">Room 07</a>
-            <a href="#room-08" class="nav-link">Room 08</a>
-            <a href="#room-09" class="nav-link">Room 09</a>
-            <a href="#room-10" class="nav-link">Room 10</a>
-            <a href="#room-11" class="nav-link">Room 11</a>
-            <a href="#room-12" class="nav-link">Room 12</a>
+
+            <a href="#welcome" class="nav-link active">
+                Welcome
+            </a>
+
+            <a href="#student-registration" class="nav-link">
+                Student Registration
+            </a>
+
+            <a href="#student-year-details" class="nav-link">
+                Registered Students
+            </a>
+
+            <a href="#attendance-year-details" class="nav-link">
+                Attendance Details
+            </a>
+
+            <a href="#room-01" class="nav-link">
+                Room 01
+            </a>
+
+            <a href="#room-02" class="nav-link">
+                Room 02
+            </a>
+
+            <a href="#room-03" class="nav-link">
+                Room 03
+            </a>
+
+            <a href="#room-04" class="nav-link">
+                Room 04
+            </a>
+
+            <a href="#room-05" class="nav-link">
+                Room 05
+            </a>
+
+            <a href="#room-06" class="nav-link">
+                Room 06
+            </a>
+
+            <a href="#room-07" class="nav-link">
+                Room 07
+            </a>
+
+            <a href="#room-08" class="nav-link">
+                Room 08
+            </a>
+
+            <a href="#room-09" class="nav-link">
+                Room 09
+            </a>
+
+            <a href="#room-10" class="nav-link">
+                Room 10
+            </a>
+
+            <a href="#room-11" class="nav-link">
+                Room 11
+            </a>
+
+            <a href="#room-12" class="nav-link">
+                Room 12
+            </a>
+
         </nav>
+
     </aside>
+
 
     <main class="dashboard">
 
+
+        <!-- =========================
+             WELCOME
+        ========================== -->
+
         <section id="welcome" class="panel welcome-panel">
+
             <h2>Welcome</h2>
+
             <div class="welcome-box">
-                <div class="welcome-icon">RFID</div>
+
+                <div class="welcome-icon">
+                    RFID
+                </div>
+
                 <div>
-                    <p class="welcome-label">Staff Name</p>
-                    <h3>{{ staff_name }}</h3>
+
+                    <p class="welcome-label">
+                        Staff Name
+                    </p>
+
+                    <h3>
+                        {{ staff_name }}
+                    </h3>
+
                 </div>
+
             </div>
+
         </section>
 
-        <section id="student-registration" class="panel content-panel hidden">
+
+        <!-- =========================
+             STUDENT REGISTRATION
+        ========================== -->
+
+        <section id="student-registration"
+                 class="panel content-panel hidden">
+
             <h2>Student Registration</h2>
-            <form id="studentRegistrationForm" class="register-form">
+
+            <form id="studentRegistrationForm"
+                  class="register-form">
+
                 <div class="form-grid">
-                    <input type="text" id="student_name" placeholder="Student Name" required>
+
+                    <input
+                        type="text"
+                        id="student_name"
+                        placeholder="Student Name"
+                        required
+                    >
+
                     <select id="student_year_group">
-                        <option value="2nd Year">2nd Year</option>
-                        <option value="3rd Year">3rd Year</option>
-                        <option value="Final Year">Final Year</option>
+
+                        <option value="2nd Year">
+                            2nd Year
+                        </option>
+
+                        <option value="3rd Year">
+                            3rd Year
+                        </option>
+
+                        <option value="Final Year">
+                            Final Year
+                        </option>
+
                     </select>
-                    <input type="text" id="student_roll_no" placeholder="Roll Number" required>
-                    <input type="text" id="student_uid" placeholder="RFID Number" required>
-                    <input type="text" id="student_username" placeholder="Username" required>
-                    <input type="password" id="student_password" placeholder="Password" required>
+
+                    <input
+                        type="text"
+                        id="student_roll_no"
+                        placeholder="Roll Number"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="student_uid"
+                        placeholder="RFID Number"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="student_username"
+                        placeholder="Username"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="student_password"
+                        placeholder="Password"
+                        required
+                    >
+
                 </div>
-                <button type="submit" class="primary-button">Register Student</button>
-                <p id="studentRegisterMessage" class="form-message"></p>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    Register Student
+                </button>
+
+                <p
+                    id="studentRegisterMessage"
+                    class="form-message"
+                ></p>
+
             </form>
+
         </section>
 
-        <section id="student-year-details" class="panel content-panel hidden">
+
+        <!-- =========================
+             REGISTERED STUDENTS
+        ========================== -->
+
+        <section id="student-year-details"
+                 class="panel content-panel hidden">
+
             <h2>Registered Students</h2>
-            <div id="studentYearSummary" class="summary"></div>
-            <div class="table-container" style="margin-top: 20px;">
+
+            <div
+                id="studentYearSummary"
+                class="summary"
+            ></div>
+
+            <div
+                class="table-container"
+                style="margin-top: 20px;"
+            >
+
                 <div class="table-header">
-                    <h3>Registered Student Details</h3>
-                    <input id="search" type="text" placeholder="Search student..." onkeyup="filterStudents()">
+
+                    <h3>
+                        Registered Student Details
+                    </h3>
+
+                    <input
+                        id="search"
+                        type="text"
+                        placeholder="Search student..."
+                        onkeyup="filterStudents()"
+                    >
+
                 </div>
+
                 <table>
+
                     <thead>
+
                         <tr>
-                            <th>Student Name</th>
-                            <th>Year</th>
-                            <th>Roll Number</th>
-                            <th>RFID Number</th>
-                            <th>Actions</th>
+
+                            <th>
+                                Student Name
+                            </th>
+
+                            <th>
+                                Year
+                            </th>
+
+                            <th>
+                                Roll Number
+                            </th>
+
+                            <th>
+                                RFID Number
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
                         </tr>
+
                     </thead>
+
                     <tbody id="studentTable"></tbody>
+
                 </table>
+
             </div>
+
         </section>
 
-        <section id="attendance-year-details" class="panel content-panel hidden">
-            <h2>Attendance Details</h2>
-            <div id="attendanceYearSummary" class="summary"></div>
-            <div class="table-container" style="margin-top: 20px;">
+
+        <!-- =========================
+             ATTENDANCE DETAILS
+        ========================== -->
+
+        <section
+            id="attendance-year-details"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Attendance Details
+            </h2>
+
+
+            <!-- YEAR FILTER BUTTONS -->
+
+            <div class="attendance-year-buttons">
+
+                <button
+                    type="button"
+                    class="year-filter-button active"
+                    onclick="selectAttendanceYear('2nd Year', this)"
+                >
+                    2nd Year
+                </button>
+
+                <button
+                    type="button"
+                    class="year-filter-button"
+                    onclick="selectAttendanceYear('3rd Year', this)"
+                >
+                    3rd Year
+                </button>
+
+                <button
+                    type="button"
+                    class="year-filter-button"
+                    onclick="selectAttendanceYear('Final Year', this)"
+                >
+                    Final Year
+                </button>
+
+            </div>
+
+
+            <!-- SUMMARY -->
+
+            <div
+                id="attendanceYearSummary"
+                class="summary"
+            ></div>
+
+
+            <!-- ATTENDANCE TABLE -->
+
+            <div
+                class="table-container"
+                style="margin-top: 20px;"
+            >
+
                 <table>
+
                     <thead>
+
                         <tr>
-                            <th>Student Name</th>
-                            <th>Year</th>
-                            <th>Roll Number</th>
-                            <th>IN/OUT</th>
-                            <th>Status</th>
-                            <th>Timestamp</th>
+
+                            <th>
+                                Student Name
+                            </th>
+
+                            <th>
+                                Year
+                            </th>
+
+                            <th>
+                                Roll Number
+                            </th>
+
+                            <th>
+                                IN/OUT
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Room
+                            </th>
+
+                            <th>
+                                Timestamp
+                            </th>
+
                         </tr>
+
                     </thead>
-                    <tbody id="attendanceTable"></tbody>
+
+                    <tbody
+                        id="attendanceTable"
+                    ></tbody>
+
                 </table>
+
             </div>
+
         </section>
 
-        <section id="room-01" class="panel content-panel hidden">
-            <h2>Room 01</h2>
+
+        <!-- =========================
+             ROOM 01
+        ========================== -->
+
+        <section
+            id="room-01"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 01
+            </h2>
+
             <div class="table-container">
+
                 <table>
+
                     <thead>
+
                         <tr>
-                            <th>Student Name</th>
-                            <th>Year</th>
-                            <th>Roll Number</th>
-                            <th>IN/OUT</th>
-                            <th>Status</th>
-                            <th>Timestamp</th>
+
+                            <th>
+                                Student Name
+                            </th>
+
+                            <th>
+                                Year
+                            </th>
+
+                            <th>
+                                Roll Number
+                            </th>
+
+                            <th>
+                                IN/OUT
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Timestamp
+                            </th>
+
                         </tr>
+
                     </thead>
-                    <tbody id="room-01-table"></tbody>
+
+                    <tbody
+                        id="room-01-table"
+                    ></tbody>
+
                 </table>
+
             </div>
+
         </section>
 
-        <section id="room-02" class="panel content-panel hidden">
-            <h2>Room 02</h2>
+
+        <!-- =========================
+             ROOM 02
+        ========================== -->
+
+        <section
+            id="room-02"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 02
+            </h2>
+
             <div class="table-container">
+
                 <table>
+
                     <thead>
+
                         <tr>
+
+                            <th>
+                                Student Name
+                            </th>
+
+                            <th>
+                                Year
+                            </th>
+
+                            <th>
+                                Roll Number
+                            </th>
+
+                            <th>
+                                IN/OUT
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Timestamp
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="room-02-table"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ROOM 03
+        ========================== -->
+
+        <section
+            id="room-03"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 03
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
                             <th>Student Name</th>
                             <th>Year</th>
                             <th>Roll Number</th>
                             <th>IN/OUT</th>
                             <th>Status</th>
                             <th>Timestamp</th>
+
                         </tr>
+
                     </thead>
-                    <tbody id="room-02-table"></tbody>
+
+                    <tbody
+                        id="room-03-table"
+                    ></tbody>
+
                 </table>
+
             </div>
+
         </section>
 
-        <section id="room-03" class="panel content-panel hidden">
-            <h2>Room 03</h2>
-            <div class="table-container"><table><thead><tr><th>Student Name</th><th>Year</th><th>Roll Number</th><th>IN/OUT</th><th>Status</th><th>Timestamp</th></tr></thead><tbody id="room-03-table"></tbody></table></div>
+
+        <!-- =========================
+             ROOM 04
+        ========================== -->
+
+        <section
+            id="room-04"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 04
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student Name</th>
+                            <th>Year</th>
+                            <th>Roll Number</th>
+                            <th>IN/OUT</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="room-04-table"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
         </section>
 
-        <section id="room-04" class="panel content-panel hidden">
-            <h2>Room 04</h2>
-            <div class="table-container"><table><thead><tr><th>Student Name</th><th>Year</th><th>Roll Number</th><th>IN/OUT</th><th>Status</th><th>Timestamp</th></tr></thead><tbody id="room-04-table"></tbody></table></div>
+
+        <!-- =========================
+             ROOM 05
+        ========================== -->
+
+        <section
+            id="room-05"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 05
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student Name</th>
+                            <th>Year</th>
+                            <th>Roll Number</th>
+                            <th>IN/OUT</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="room-05-table"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
         </section>
 
-        <section id="room-05" class="panel content-panel hidden">
-            <h2>Room 05</h2>
-            <div class="table-container"><table><thead><tr><th>Student Name</th><th>Year</th><th>Roll Number</th><th>IN/OUT</th><th>Status</th><th>Timestamp</th></tr></thead><tbody id="room-05-table"></tbody></table></div>
+
+        <!-- =========================
+             ROOM 06
+        ========================== -->
+
+        <section
+            id="room-06"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 06
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student Name</th>
+                            <th>Year</th>
+                            <th>Roll Number</th>
+                            <th>IN/OUT</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="room-06-table"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
         </section>
 
-        <section id="room-06" class="panel content-panel hidden">
-            <h2>Room 06</h2>
-            <div class="table-container"><table><thead><tr><th>Student Name</th><th>Year</th><th>Roll Number</th><th>IN/OUT</th><th>Status</th><th>Timestamp</th></tr></thead><tbody id="room-06-table"></tbody></table></div>
+
+        <!-- =========================
+             ROOM 07
+        ========================== -->
+
+        <section
+            id="room-07"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 07
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student Name</th>
+                            <th>Year</th>
+                            <th>Roll Number</th>
+                            <th>IN/OUT</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="room-07-table"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
         </section>
 
-        <section id="room-07" class="panel content-panel hidden">
-            <h2>Room 07</h2>
-            <div class="table-container"><table><thead><tr><th>Student Name</th><th>Year</th><th>Roll Number</th><th>IN/OUT</th><th>Status</th><th>Timestamp</th></tr></thead><tbody id="room-07-table"></tbody></table></div>
+
+        <!-- =========================
+             ROOM 08
+        ========================== -->
+
+        <section
+            id="room-08"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 08
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student Name</th>
+                            <th>Year</th>
+                            <th>Roll Number</th>
+                            <th>IN/OUT</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="room-08-table"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
         </section>
 
-        <section id="room-08" class="panel content-panel hidden">
-            <h2>Room 08</h2>
-            <div class="table-container"><table><thead><tr><th>Student Name</th><th>Year</th><th>Roll Number</th><th>IN/OUT</th><th>Status</th><th>Timestamp</th></tr></thead><tbody id="room-08-table"></tbody></table></div>
+
+        <!-- =========================
+             ROOM 09
+        ========================== -->
+
+        <section
+            id="room-09"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 09
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student Name</th>
+                            <th>Year</th>
+                            <th>Roll Number</th>
+                            <th>IN/OUT</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="room-09-table"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
         </section>
 
-        <section id="room-09" class="panel content-panel hidden">
-            <h2>Room 09</h2>
-            <div class="table-container"><table><thead><tr><th>Student Name</th><th>Year</th><th>Roll Number</th><th>IN/OUT</th><th>Status</th><th>Timestamp</th></tr></thead><tbody id="room-09-table"></tbody></table></div>
+
+        <!-- =========================
+             ROOM 10
+        ========================== -->
+
+        <section
+            id="room-10"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 10
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student Name</th>
+                            <th>Year</th>
+                            <th>Roll Number</th>
+                            <th>IN/OUT</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="room-10-table"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
         </section>
 
-        <section id="room-10" class="panel content-panel hidden">
-            <h2>Room 10</h2>
-            <div class="table-container"><table><thead><tr><th>Student Name</th><th>Year</th><th>Roll Number</th><th>IN/OUT</th><th>Status</th><th>Timestamp</th></tr></thead><tbody id="room-10-table"></tbody></table></div>
+
+        <!-- =========================
+             ROOM 11
+        ========================== -->
+
+        <section
+            id="room-11"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 11
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student Name</th>
+                            <th>Year</th>
+                            <th>Roll Number</th>
+                            <th>IN/OUT</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="room-11-table"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
         </section>
 
-        <section id="room-11" class="panel content-panel hidden">
-            <h2>Room 11</h2>
-            <div class="table-container"><table><thead><tr><th>Student Name</th><th>Year</th><th>Roll Number</th><th>IN/OUT</th><th>Status</th><th>Timestamp</th></tr></thead><tbody id="room-11-table"></tbody></table></div>
+
+        <!-- =========================
+             ROOM 12
+        ========================== -->
+
+        <section
+            id="room-12"
+            class="panel content-panel hidden"
+        >
+
+            <h2>
+                Room 12
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student Name</th>
+                            <th>Year</th>
+                            <th>Roll Number</th>
+                            <th>IN/OUT</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="room-12-table"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
         </section>
 
-        <section id="room-12" class="panel content-panel hidden">
-            <h2>Room 12</h2>
-            <div class="table-container"><table><thead><tr><th>Student Name</th><th>Year</th><th>Roll Number</th><th>IN/OUT</th><th>Status</th><th>Timestamp</th></tr></thead><tbody id="room-12-table"></tbody></table></div>
-        </section>
 
     </main>
+
 </div>
+
 
 <script src="{{ url_for(
     'static',
     filename='js/staff.js'
 ) }}">
 </script>
+
 
 </body>
 

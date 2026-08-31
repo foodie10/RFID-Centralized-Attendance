@@ -315,6 +315,337 @@ loadStudents();
 loadAttendanceDetails();
 
 setInterval(() => {
+
     loadStudents();
-    loadAttendanceDetails();
+
+    loadAttendanceForYear(selectedAttendanceYear);
+
 }, 5000);
+// =========================================================
+// YEAR-WISE ATTENDANCE
+// =========================================================
+
+let selectedAttendanceYear = "2nd Year";
+
+
+// =========================================================
+// SELECT YEAR
+// =========================================================
+
+function selectAttendanceYear(year, button) {
+
+    selectedAttendanceYear = year;
+
+    // ---------------------------------------------
+    // Update active button
+    // ---------------------------------------------
+
+    document
+        .querySelectorAll(".year-filter-button")
+        .forEach(function (btn) {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    if (button) {
+
+        button.classList.add("active");
+
+    }
+
+
+    // ---------------------------------------------
+    // Load selected year
+    // ---------------------------------------------
+
+    loadAttendanceForYear(
+        selectedAttendanceYear
+    );
+}
+
+
+// =========================================================
+// LOAD ATTENDANCE
+// =========================================================
+
+async function loadAttendanceForYear(year) {
+
+    try {
+
+        const response = await fetch(
+            "/api/attendance/details?year="
+            + encodeURIComponent(year)
+        );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Unable to load attendance"
+            );
+
+        }
+
+
+        const data = await response.json();
+
+
+        // ---------------------------------------------
+        // TABLE
+        // ---------------------------------------------
+
+        const table =
+            document.getElementById(
+                "attendanceTable"
+            );
+
+
+        if (!table) {
+            return;
+        }
+
+
+        table.innerHTML = "";
+
+
+        // ---------------------------------------------
+        // SUMMARY
+        // ---------------------------------------------
+
+        let total = data.length;
+
+        let present = data.filter(
+            function (student) {
+
+                return student.status === "IN";
+
+            }
+        ).length;
+
+
+        let absent = data.filter(
+            function (student) {
+
+                return student.status === "OUT";
+
+            }
+        ).length;
+
+
+        const summary =
+            document.getElementById(
+                "attendanceYearSummary"
+            );
+
+
+        if (summary) {
+
+            summary.innerHTML = `
+
+                <div class="attendance-summary-grid">
+
+                    <div class="attendance-summary-card">
+
+                        <span class="summary-title">
+                            ${year} - Total
+                        </span>
+
+                        <span class="summary-value">
+                            ${total}
+                        </span>
+
+                    </div>
+
+
+                    <div class="attendance-summary-card">
+
+                        <span class="summary-title">
+                            Present
+                        </span>
+
+                        <span class="summary-value">
+                            ${present}
+                        </span>
+
+                    </div>
+
+
+                    <div class="attendance-summary-card">
+
+                        <span class="summary-title">
+                            Absent
+                        </span>
+
+                        <span class="summary-value">
+                            ${absent}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+        // ---------------------------------------------
+        // NO DATA
+        // ---------------------------------------------
+
+        if (data.length === 0) {
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        style="
+                            text-align:center;
+                            padding:30px;
+                        "
+                    >
+                        No attendance recorded for
+                        ${year} today.
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+        }
+
+
+        // ---------------------------------------------
+        // TABLE ROWS
+        // ---------------------------------------------
+
+        data.forEach(
+            function (student) {
+
+                const row =
+                    document.createElement("tr");
+
+
+                row.innerHTML = `
+
+                    <td>
+                        ${escapeAttendanceHtml(
+                            student.name
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeAttendanceHtml(
+                            student.year_group
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeAttendanceHtml(
+                            student.roll_no
+                        )}
+                    </td>
+
+                    <td>
+                        ${student.status}
+                    </td>
+
+                    <td>
+                        ${student.attendance_label}
+                    </td>
+
+                    <td>
+                        ${escapeAttendanceHtml(
+                            student.room_id
+                        )}
+                    </td>
+
+                    <td>
+                        ${escapeAttendanceHtml(
+                            student.timestamp
+                        )}
+                    </td>
+
+                `;
+
+
+                table.appendChild(row);
+
+            }
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            "Attendance error:",
+            error
+        );
+
+    }
+
+}
+
+
+// =========================================================
+// HTML ESCAPE
+// =========================================================
+
+function escapeAttendanceHtml(value) {
+
+    if (
+        value === null
+        ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+// =========================================================
+// INITIAL ATTENDANCE LOAD
+// =========================================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        loadAttendanceForYear(
+            "2nd Year"
+        );
+
+    }
+);
